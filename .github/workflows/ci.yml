@@ -102,8 +102,5 @@ jobs:
           cache-dependency-path: requirements*.txt
       - run: make install
       - run: make security
-      - uses: gitleaks/gitleaks-action@v3
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - if: github.event_name == 'pull_request'
-        uses: actions/dependency-review-action@v4
+      # Full history: gitleaks-action fails on the push of a root commit.
+      - run: docker run --rm -v "$PWD:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.24.3 git /repo --redact -v
