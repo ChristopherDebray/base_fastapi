@@ -101,7 +101,7 @@ Déclarer le consommateur dans `HANDLERS` (`src/worker.py`), puis lancer `python
 | Architecture | contrats `import-linter` |
 | Test & Migrations | migrations appliquées, modèles sans migration manquante, tests et couverture |
 | Docker build | construction de l'image |
-| Security Check | bandit, pip-audit, gitleaks, dépendances ajoutées (PR) |
+| Security Check | bandit, pip-audit, gitleaks |
 | CodeQL | analyse statique (push, PR, chaque lundi) |
 
 Aucun déploiement n'est configuré.

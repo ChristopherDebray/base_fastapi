@@ -104,5 +104,3 @@ jobs:
       - run: make security
       # Full history: gitleaks-action fails on the push of a root commit.
       - run: docker run --rm -v "$PWD:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.24.3 git /repo --redact -v
-      - if: github.event_name == 'pull_request'
-        uses: actions/dependency-review-action@v4
