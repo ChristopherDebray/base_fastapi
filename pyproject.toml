@@ -1,0 +1,98 @@
+[tool.black]
+line-length = 88
+target-version = ["py312"]
+extend-exclude = "alembic/versions"
+
+[tool.isort]
+profile = "black"
+skip_glob = ["**/alembic/versions/*"]
+known_first_party = ["src", "tests", "scripts"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+extend-exclude = ["alembic/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "UP"]
+ignore = ["E501"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src", "scripts"]
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+warn_return_any = true
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "--import-mode=importlib"
+filterwarnings = ["error::DeprecationWarning:src"]
+
+[tool.coverage.run]
+source = ["src"]
+
+[tool.importlinter]
+root_package = "src"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Domain is framework-free and independent of outer layers"
+type = "forbidden"
+allow_indirect_imports = true
+source_modules = ["src.modules.*.domain"]
+forbidden_modules = [
+    "src.modules.*.infrastructure",
+    "src.modules.*.presentation",
+    "sqlalchemy",
+    "fastapi",
+]
+unmatched_ignore_imports_alerting = "none"
+
+[[tool.importlinter.contracts]]
+name = "Application does not depend on infrastructure, presentation or fastapi"
+type = "forbidden"
+allow_indirect_imports = true
+source_modules = ["src.modules.*.application"]
+forbidden_modules = [
+    "src.modules.*.infrastructure",
+    "src.modules.*.presentation",
+    "fastapi",
+]
+
+[[tool.importlinter.contracts]]
+name = "Presentation does not import infrastructure outside dependency wiring"
+type = "forbidden"
+allow_indirect_imports = true
+source_modules = ["src.modules.*.presentation"]
+forbidden_modules = ["src.modules.*.infrastructure"]
+ignore_imports = [
+    "src.modules.*.presentation.dependencies -> src.modules.*.infrastructure.**",
+]
+unmatched_ignore_imports_alerting = "none"
+
+[[tool.importlinter.contracts]]
+name = "Shared ports are independent of implementations"
+type = "forbidden"
+source_modules = [
+    "src.shared.application",
+    "src.shared.entity",
+    "src.shared.exceptions.domain_exceptions",
+]
+forbidden_modules = [
+    "src.shared.infrastructure",
+    "src.modules",
+    "src.core",
+    "sqlalchemy",
+    "fastapi",
+    "httpx",
+]
