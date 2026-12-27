@@ -74,6 +74,8 @@ Une nouvelle brique partagée s'ajoute à ce tableau dans la même PR.
 - Les jetons ne passent jamais par une URL ni par un log.
 - Les messages d'erreur techniques ne sont jamais renvoyés au client.
 
+Configurer Entra ID ou porter l'auth ailleurs : suivre `src/modules/auth/README.md`, à tenir à jour avec le module.
+
 ## Base de données
 
 - Toute table s'appelle `f"{TABLE_PREFIX}_<nom>"`. Ne pas nommer les index et contraintes à la main.

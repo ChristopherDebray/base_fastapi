@@ -37,6 +37,8 @@ class ItemModel(BaseModel):
 
 ## Connexion et droits
 
+Installer Entra ID de bout en bout, ou reprendre l'auth dans un autre projet : [`src/modules/auth/README.md`](./src/modules/auth/README.md).
+
 Standard OpenID Connect : changer de fournisseur ne touche que `.env`.
 
 | Fournisseur | `OIDC_ISSUER_URL` |
